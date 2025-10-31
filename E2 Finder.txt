@@ -1,0 +1,19 @@
+@name E2 Finder
+@persist FindResult:array
+
+#This tool is intended to find other Expression 2 entities
+#This is mainly intended for hunting down bad actors, finding misbehaving E2s
+
+if(findCanQuery()){
+    findByClass("gmod_wire_expression2")
+    FindResult = findToArray()
+}
+
+print(FindResult)
+
+for(I=1, FindResult:count()){
+    E2Owner = FindResult[I, entity]
+    print("ID:",E2Owner)
+    print("Owner:", E2Owner:owner())
+}
+

@@ -1,0 +1,65 @@
+@name XYZ Direction Hologram
+#This is a tool to point in the positive directions along the map coordinates X, Y, & Z
+#X is Red, Y is Green, Z is Blue
+event tick(){
+
+RED     = vec(255,0,0)
+GREEN   = vec(0,255,0)
+BLUE    = vec(0,0,255)
+POS     = entity():pos()
+POSX    = POS + vec(15,0,0)
+POSY    = POS + vec(0,15,0)
+POSZ    = POS + vec(0,0,15)
+
+#Create Holos on first spawn only (less OPS this way)
+if(first()){
+    hint("made by corn husk daniels",2)
+    #create bars
+    holoCreate(1,POSX,vec(2,0.5,0.5))
+    holoCreate(2,POSY,vec(0.5,2,0.5))
+    holoCreate(3,POSZ,vec(0.5,0.5,2))
+    #create cones
+    holoCreate(4,POSX+vec(17,0,0),vec(0.5,0.5,1))
+    holoCreate(5,POSY+vec(0,17,0),vec(0.5,0.5,1))
+    holoCreate(6,POSZ+vec(0,0,17),vec(0.5,0.5,1))
+    #assign colors
+    holoColor(1,RED)
+    holoColor(2,GREEN)
+    holoColor(3,BLUE)
+    holoColor(4,RED)
+    holoColor(5,GREEN)
+    holoColor(6,BLUE)
+    #parent holos
+    holoParent(1,entity())
+    holoParent(2,entity())
+    holoParent(3,entity())
+    holoParent(4,entity())
+    holoParent(5,entity())
+    holoParent(6,entity())
+    #cone models
+    holoModel(4,"pyramid")
+    holoModel(5,"pyramid")
+    holoModel(6,"pyramid")
+}
+
+#---AXIS BARS---
+#X AXIS
+holoAng(1,ang(180,180,180))
+holoPos(1,POSX)
+#Y AXIS
+holoAng(2,ang(180,180,180))
+holoPos(2,POSY)
+#Z AXIS
+holoAng(3,ang(180,180,180))
+holoPos(3,POSZ)
+#---CONES---
+#X CONE
+holoPos(4,POSX+vec(18,0,0))
+holoAng(4,ang(90,0,0))
+#Y CONE
+holoPos(5,POSY+vec(0,18,0))
+holoAng(5,ang(0,0,-90))
+#Z CONE
+holoPos(6,POSZ+vec(0,0,18))
+holoAng(6,ang(0,0,0))
+}

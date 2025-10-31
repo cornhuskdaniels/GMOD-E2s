@@ -1,0 +1,46 @@
+@name Combine Nocollider
+@persist WeldedTo:entity AllowedModels:table Opened
+
+#This is intended to replicate the default Half Life 2 Combine security fields
+#It makes the prop no-collide only when the player has the appropriate Combine playermodel
+#It also plays the sound effects and sets the material correctly, because that's fun
+
+interval(200)
+
+if(first()){
+    WeldedTo = entity():isWeldedTo()
+    WeldedTo:setMaterial("Models/effects/comball_sphere")
+    entity():setColor(0,0,0,40)
+    Opened = 0
+    AllowedModels = table(
+        "models/player/combine_soldier.mdl"                  = 1,
+        "models/player/barney.mdl"                           = 1,
+        "models/player/combine_super_soldier.mdl"            = 1,
+        "models/player/combine_soldier_prisonguard.mdl"      = 1,
+        "models/player/police.mdl"                           = 1,
+        "models/player/soldier_stripped.mdl"                 = 1,
+        "models/player/police_fem.mdl"                       = 1,
+        "models/player/breen.mdl"                            = 1
+        )
+}
+
+findIncludeClass("player")
+findInSphere(entity():pos(),100)
+findSortByDistance(entity():pos())
+Found = find()
+
+if(AllowedModels[Found:model(),number]){
+    WeldedTo:noCollideAll(1)
+    WeldedTo:setColor(0,255,0,255)
+    Opened = 1
+}
+else{
+    WeldedTo:noCollideAll(0)
+    WeldedTo:setColor(0,0,255,255)
+    Opened = 0
+}
+
+if($Opened){
+    soundPlay(1,2.5,"ambience/pulsemachine.wav")   
+}
+

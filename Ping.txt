@@ -1,0 +1,53 @@
+@name Ping
+@persist Sounds:array
+
+#This tool is an attempt to recreate the "ping" system found in other games
+#It makes a noise at the aimed location, and puts an arrow above it to draw attention to where you're "pointing"
+
+#Middle click to ping
+
+#Hint and create the holo
+if(first()){
+    hint("Middle Click to Ping", 5)
+    
+    holoCreate(1)
+    holoModel(1,"pyramid")
+    holoAng(1,ang(0,0,180))
+    holoScale(1,vec(3,3,9))
+    
+    #List of sounds to play at random
+    Sounds = array(
+    "garrysmod/balloon_pop_cute.wav",
+    "npc/attack_helicopter/aheli_mine_drop1.wav",
+    "npc/dog/dog_playfull4.wav",
+    "npc/metropolice/vo/hesupthere.wav",
+    "npc/metropolice/vo/location.wav",
+    "npc/metropolice/vo/lookout.wav",
+    "npc/roller/mine/rmine_blip1.wav",
+    "npc/scanner/combat_scan4.wav",
+    "bot/airplane.wav",
+    "friends/message.wav",
+    "friends/friend_online.wav",
+    "friends/friend_join.wav"
+    )
+}
+
+#Cycle the color of the holo
+event tick(){
+    Color = hsv2rgb(sin(curtime()*25)*255,1,1)
+    holoColor(1,Color)
+}
+
+#Move the holo on key press
+event keyPressed(Player:entity, Key:string, Down:number, KeyBind:string) {
+    if(Player == owner() & Key == "mouse_middle" & Down){
+        holoPos(1,owner():aimPos() + vec(0,0,160))
+        if(owner():aimEntity():type() == "prop_physics"){
+            holoEntity(1):soundPlay(1,1, "npc/metropolice/vo/destroythatcover.wav")
+        }
+        else
+        {
+            holoEntity(1):soundPlay(1,1, Sounds[randint(Sounds:count()), string])
+        }
+    }
+}

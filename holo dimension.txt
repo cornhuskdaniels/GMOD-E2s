@@ -1,0 +1,76 @@
+@name Holo Dimension
+
+#This is just a silly E2
+#This creates inverted holograms, they can be seen into but not out of
+#Just a fun visual effect, enjoy!
+
+if(first()){
+    entity():setPos(entity():pos() + vec(0,0,62))
+    entity():setColor(vec4(0,0,0,0))
+    holoCreate(1)
+    holoCreate(2)
+    holoCreate(3)
+    holoCreate(4)
+    holoCreate(5)
+    holoCreate(6)
+    
+    
+    holoScale(1,vec(-0.5,-0.5,-0.5))
+    holoScale(2,vec(-2,-2,-2))
+    holoScale(3,vec(-3,-3,-3))
+    holoScale(4,vec(-4,-4,-4))
+    holoScale(5,vec(-30,-30,-10))
+    holoScale(6,vec(-8,-8,-10))
+    
+    holoParent(1,entity())
+    holoParent(2,entity())
+    holoParent(3,entity())
+    holoParent(4,entity())
+    holoParent(5,entity())
+    holoParent(6,entity())
+    
+    holoModel(1,"sphere2")
+    holoModel(2,"torus")
+    holoModel(3,"sphere")
+    holoModel(5,"hqcylinder")
+    holoModel(6,"cylinder")
+    
+    holoColor(5,vec(0,0,0))
+    holoColor(6,vec4(20,40,40,15))
+    
+    holoAng(6,holoAng(6) + ang(90,0,0))
+    
+    #holoDisableShading(1,1)
+    #holoDisableShading(2,1)
+    #holoDisableShading(3,1)
+    #holoDisableShading(4,1)
+    #holoDisableShading(5,1)
+    #holoDisableShading(6,1)
+}
+
+
+event tick() {
+    Fade = sin(curtime() * 10)
+    ColorA = hsv2rgb(Fade*0.2*255,1,1)
+    ColorB = hsv2rgb(Fade*0.4*255,1,1)
+    ColorC = hsv2rgb(Fade*0.6*255,1,1)
+    ColorD = hsv2rgb(Fade*0.8*255,1,1)
+
+    holoColor(1,ColorA)
+    holoColor(2,ColorB)
+    holoColor(3,ColorC)
+    holoColor(4,ColorD)
+    holoColor(6,ColorA)
+        
+    holoAng(1,holoAng(1) + ang(0.2,0.2,0.2))
+    holoAng(2,holoAng(2) + ang(-0.2,-0.2,-0.2))
+    holoAng(3,holoAng(3) + ang(0.4,0.4,0.4))
+    holoAng(4,holoAng(4) + ang(-0.4,-0.4,-0.4))
+    holoAng(6,holoAng(6) + ang(0,1,0))
+    
+    if(soundPlaying("music") == 0){
+        entity():soundPlay("music",130,"music/hl2_song23_suitsong3.mp3")
+        soundPitch("music",40)
+    }
+}
+

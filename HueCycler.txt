@@ -1,0 +1,6 @@
+@name Hue Cycler
+
+#Return a color cycling through hue 
+function vector fadeRainbow(){
+    return hsv2rgb(sin(curtime()*15)*256,1,1)
+}

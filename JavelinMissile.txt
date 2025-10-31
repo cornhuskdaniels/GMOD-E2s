@@ -1,0 +1,60 @@
+@name Javelin Launch
+@inputs Target:entity GPSX GPSY GPSZ Fire Reset
+@outputs ThrusterX ThrusterY ThrusterZ Mul 
+@persist VerticalHeightDesired VerticalHeightReached
+
+#Just a fun script, trying to emulate the Javelin missile a bit
+#Fires upwards first, and once a desired height is achieved, then it fires back down towards the target
+
+interval(50)
+
+TargetPos = Target:pos()
+TargetX   = TargetPos:x()
+TargetY   = TargetPos:y()
+TargetZ   = TargetPos:z()
+
+if(first()){
+    SpawnPos = entity():pos()
+    VerticalHeightReached = 0
+    VerticalHeightDesired = SpawnPos:z() + 500
+    Mul = 0
+}
+#Thrust
+if(Fire){
+    Mul     = 500
+}
+else{
+    Reset   = 0
+    Mul     = 0
+}
+
+#Ascend 500 units up
+if(Fire & (VerticalHeightReached == 0)){
+    ThrusterX   = 0
+    ThrusterY   = 0
+    ThrusterZ   = GPSZ - VerticalHeightDesired
+    print("Ascending")
+}
+
+#Check if height achieved
+if((Fire) & (GPSZ > VerticalHeightDesired)){
+    VerticalHeightReached = 1
+    print("Height achieved")
+}
+
+#After height achieved, aim at target
+if(Fire & VerticalHeightReached){
+ThrusterX = GPSX - TargetX
+ThrusterY = GPSY - TargetY
+ThrusterZ = GPSZ - TargetZ
+print("Heading to target")
+}
+#Reset
+if(Reset){
+  VerticalHeightReached = 0   
+}
+
+
+
+
+

@@ -1,0 +1,15 @@
+@name Entity Info Display
+
+#Display info of the entity you are current looking at
+#Great for debugging!
+
+event keyPressed(Player:entity, Key:string, Down:number, KeyBind:string) {
+    if(Player == owner() & Key == "g" & Down == 1){
+        Target = owner():aimEntity()    
+
+        print("Type: " + Target:type())
+        print("Name: " + Target:name())
+        print("Owner: " + Target:owner():toString())
+        #print("ID: " + Target:i
+    }
+}

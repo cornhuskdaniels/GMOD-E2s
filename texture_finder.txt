@@ -1,0 +1,8 @@
+@name Texture Finder
+
+#Finds the texture of whatever you're currently aiming at
+event keyPressed(Player:entity, Key:string, Down:number, KeyBind:string) {
+    if(Player == owner() & Key == "g" & Down == 1){
+        print(owner():eyeTrace():hitTexture())
+    }
+}
